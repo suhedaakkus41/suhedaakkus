@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürün Detayı | Gurme Lezzetler</title>
+    <link rel="stylesheet" href="../styles/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <a href="../index.html">GURME<span>.</span></a>
+        </div>
+        <nav class="navbar">
+            <ul>
+                <li><a href="../index.html">Ana Sayfa</a></li>
+                <li><a href="urunler.html">Ürünlerimiz</a></li>
+                <li><a href="sepet.html">Sepetim</a></li>
+                <li><a href="oyun.html">Lezzet Testi</a></li>
+                <li><a href="tarihce.html">Tarihçe</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-title-section">
+        <h1>Ürün Detay Bilgisi</h1>
+        <p>Seçtiğiniz gurme malzemenin kökeni, özellikleri ve lezzet profili</p>
+    </section>
+
+    <main class="product-detail-container">
+        
+        <div class="detail-gallery">
+            <div class="main-image-box">
+                <img src="" alt="" id="target-product-img">
+            </div>
+        </div>
+
+        <div class="detail-content">
+            <span class="category-badge" id="target-product-mutfak">Mutfak Türü</span>
+            <h2 id="target-product-ad">Ürün Başlığı</h2>
+            
+            <div class="price-area">
+                <span class="current-price" id="target-product-fiyat">0,00 TL</span>
+                <span class="stock-status">✓ Stokta Var (Aynı Gün Kargo)</span>
+            </div>
+
+            <div class="product-info-text-zone">
+                <h3>Ürün Hakkında Bilgi</h3>
+                <p class="description" id="target-product-aciklama">
+                    Ürün açıklaması buraya gelecek...
+                </p>
+            </div>
+
+            <div class="purchase-zone">
+                <div class="quantity-selector">
+                    <label for="prod-qty">Adet:</label>
+                    <input type="number" id="prod-qty" value="1" min="1" max="10">
+                </div>
+                <button class="add-to-cart-btn" id="detail-add-to-cart">Sepete Ekle</button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 GURME E-Ticaret.</p>
+    </footer>
+
+    <script src="../scripts/myscript.js"></script>
+</body>
+</html>

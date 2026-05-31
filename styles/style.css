@@ -1,0 +1,1230 @@
+/* ==========================================================================
+   1. GENEL AYARLAR & TIPOGRAFİ
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f8f9fa; /* Modern açık gri arka plan */
+    color: #212529; /* Koyu gri genel yazı rengi */
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* 2. ORTAK NAVBAR (HEADER)  */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: #ffffff;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #212529;
+}
+
+.logo span {
+    color: #ff6b8b; 
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+}
+
+.navbar ul li {
+    margin-left: 25px;
+}
+
+.navbar ul li a {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #6c757d;
+    transition: color 0.3s ease;
+}
+
+.navbar ul li a:hover,
+.navbar ul li a.active {
+    color: #ff6b8b; 
+}
+
+/* 3. ANA SAYFA (INDEX)  */
+.hero-section {
+    position: relative;
+    height: 70vh;
+    background-image: url('../img/anasayfa.png'); 
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #ffffff;
+    padding: 0 20px;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(33, 37, 41, 0.4); 
+    z-index: 1;
+}
+
+
+.hero-content-box {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+    padding: 40px 50px;
+    background-color: rgba(33, 37, 41, 0.85); 
+    border: 3px solid #ff6b8b; 
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+}
+
+.hero-subtitle {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: #ff6b8b;
+    margin-bottom: 15px;
+    display: inline-block;
+    font-weight: 600;
+}
+
+.hero-title {
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.hero-text {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: #e9ecef;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #ff6b8b;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #ffffff;
+    color: #212529;
+}
+
+/*  4. ORTAK İLERİ / GERİ BUTONLAR */
+.page-navigation-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 25px 0;
+    background-color: #ffffff;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.custom-nav-btn {
+    padding: 10px 35px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #212529; 
+    background-color: #ffffff;
+    border: 2px solid #212529;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.custom-nav-btn:hover {
+    background-color: #ff6b8b; 
+    color: #ffffff;
+    border-color: #ff6b8b;
+}
+
+/* ==========================================================================
+   5. ANA SAYFA ÖNE ÇIKAN ÖZELLİKLER (GRID YAPISI) - [Kılavuz Madde 14 & 19]
+   ========================================================================== */
+.features-section {
+    padding: 60px 8%;
+    background-color: #ffffff;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.feature-card {
+    padding: 30px;
+    background-color: #f8f9fa;
+    border-top: 3px solid #ff6b8b; /* Üst kısımda ince pembe çizgi */
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-card h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #212529;
+}
+
+.feature-card p {
+    font-size: 14px;
+    color: #6c757d;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   6. ÜRÜNLER SAYFASI (KESİN ORTALANMIŞ VE BÜYÜTÜLMÜŞ KARTLAR)
+   ========================================================================== */
+
+.page-title-section {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e9ecef;
+    width: 100%;
+}
+
+.page-title-section h1 {
+    font-size: 36px;
+    color: #212529;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.page-title-section p {
+    font-size: 16px;
+    color: #6c757d;
+}
+
+/* Sayfanın tam ortasında durmasını sağlayan ana blok */
+.products-main-container {
+    max-width: 1300px;  /* Genişliği sabitledik */
+    margin: 40px auto;  /* Üstten alttan 40px, sağdan soldan otomatik (Tam Ortalama) */
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* İçindeki kategorileri de ortalar */
+}
+
+.category-section {
+    margin-bottom: 60px;
+    width: 100%; /* Kapsayıcının tüm genişliğini kullanır */
+    display: flex;
+    flex-direction: column;
+}
+
+.category-title {
+    font-size: 28px;
+    color: #212529;
+    margin-bottom: 25px;
+    border-left: 6px solid #ff6b8b; /* Sol taraftaki şık pembe çizgi */
+    padding-left: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    align-self: flex-start; /* Başlığı sola yaslar, kartları ortalar */
+}
+
+/* KARTLARI BÜYÜTEN VE EKRANA GÖRE TAM ORTALAYAN GRID/FLEX KARDEŞLİĞİ */
+.products-grid {
+    display: grid;
+    /* Kartların minimum genişliğini 400px yaptık, böylece çok daha büyük duracaklar */
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); 
+    gap: 40px; /* Kartların arasındaki boşluk */
+    width: 100%;
+    justify-content: center; /* Hücreleri ortalar */
+    justify-items: center;    /* Kartların kendisini hücre içinde tam ortalar */
+}
+
+/* BÜYÜK VE PREMİUM ÜRÜN KARTI */
+.product-card {
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 100%;
+    max-width: 480px; /* Kartların aşırı yayılmasını önleyen lüks sınır */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+    border-color: #ff6b8b;
+}
+
+/* Dev Resim Alanı */
+.product-image {
+    background-color: #fafafa;
+    height: 320px; /* Resim yüksekliğini 320px'e çıkardık, ekranı dolduracak */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    border-bottom: 1px solid #f1f3f5;
+}
+
+.product-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Bilgiler ve Buton Alanı */
+.product-info {
+    padding: 30px; /* İç boşlukları genişlettik */
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-info h3 {
+    font-size: 22px; /* Başlık boyutu büyüdü */
+    color: #212529;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.product-desc {
+    font-size: 15px;
+    color: #6c757d;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    flex-grow: 1;
+}
+
+.product-price {
+    font-size: 24px; /* Fiyat alanı çok daha büyük ve belirgin */
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 25px;
+    display: block;
+}
+
+/* Yan Yana İncele ve Ekle Butonları */
+.product-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.p-btn {
+    flex: 1;
+    padding: 14px 10px; /* Butonlar daha kalın ve premium duruyor */
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-view {
+    background-color: #ffffff;
+    color: #495057;
+    border: 1px solid #ced4da;
+}
+
+.btn-view:hover {
+    background-color: #e9ecef;
+    color: #212529;
+}
+
+.btn-add {
+    background-color: #ff6b8b;
+    color: #ffffff;
+}
+
+.btn-add:hover {
+    background-color: #212529;
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   8. RESPONSIVE DESTEĞİ (KARTLARIN BOZULMAMASI İÇİN)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .products-grid {
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Ekran daralınca kartları hafif küçültür */
+        gap: 25px;
+    }
+}
+/* ==========================================================================
+   7. ORTAK FOOTER - [Kılavuz Madde 4 & 8]
+   ========================================================================== */
+.main-footer {
+    background-color: #212529; /* Koyu antrasit gri */
+    color: #adb5bd;
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   8. RESPONSIVE DESTEĞİ (MOBİL UYUMLULUK) - [Kılavuz Madde 6 & 10]
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr); /* Tabletlerde yan yana 2 büyük kart */
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        padding: 15px;
+    }
+    
+    .navbar ul {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .navbar ul li {
+        margin: 5px 10px;
+    }
+    
+    .hero-content-box {
+        padding: 25px 20px;
+        margin: 0 15px;
+    }
+
+    .hero-title {
+        font-size: 28px;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .page-navigation-container {
+        gap: 15px;
+        padding: 20px;
+    }
+    
+    .custom-nav-btn {
+        font-size: 12px;
+        padding: 8px 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .products-grid {
+        grid-template-columns: 1fr; /* Mobilde dikey tek kart düzeni */
+    }
+    .products-main-container {
+        padding: 20px 4%;
+    }
+}
+/* ==========================================================================
+   8. TARİHÇE SAYFASI ÖZEL STİLLERİ (BÜYÜTÜLMÜŞ VE TAM ORTALANMIŞ)
+   ========================================================================== */
+
+/* Ana kapsayıcıyı ortalayan blok */
+.history-main-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 60px; /* Bölümler arası ferah boşluk */
+}
+
+/* Her bir mutfak bloğu için esnek Flexbox yapısı */
+.history-section-block {
+    display: flex;
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    align-items: center;
+    width: 100%;
+}
+
+/* Sınıfında 'reverse' olanların yerleşimini tam tersine çevirir (Görsel zenginlik sağlar) */
+.history-section-block.reverse {
+    flex-direction: row-reverse;
+}
+
+/* Tarihçe Görsel Alanı */
+.history-image {
+    flex: 1;
+    min-width: 45%;
+    height: 350px; /* Büyük ve net resim alanı */
+    background-color: #fafafa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.history-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Tarihçe Metin Alanı */
+.history-text {
+    flex: 1;
+    padding: 40px;
+}
+
+.history-text h3 {
+    font-size: 24px;
+    color: #212529;
+    margin-bottom: 20px;
+    font-weight: 600;
+    border-bottom: 2px solid #ff6b8b; /* Başlığın altında ince pembe çizgi */
+    padding-bottom: 8px;
+    display: inline-block;
+}
+
+.history-text p {
+    font-size: 15px;
+    color: #6c757d;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.history-text p:last-child {
+    margin-bottom: 0;
+}
+
+.history-text strong {
+    color: #ff6b8b; /* Öne çıkan kelimeleri pembeyle vurguluyoruz */
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   TARİHÇE SAYFASI MOBİL UYUMLULUK (RESPONSIVE)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .history-section-block,
+    .history-section-block.reverse {
+        flex-direction: column; /* Mobilde her şey dikey sıraya girer */
+    }
+
+    .history-image {
+        width: 100%;
+        height: 280px;
+    }
+
+    .history-text {
+        padding: 30px 20px;
+    }
+    
+    .history-text h3 {
+        font-size: 20px;
+    }
+}
+/* ==========================================================================
+   9. İLETİŞİM SAYFASI ÖZEL STİLLERİ (FLEXBOX & FORM TASARIMI)
+   ========================================================================== */
+
+/* Sayfayı tam ortalayan ana esnek kutu */
+.contact-main-container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 50px; /* İki sütun arasındaki lüks boşluk */
+    align-items: flex-start;
+}
+
+/* Sol Blok: Bilgiler Kısmı */
+.contact-info-block {
+    flex: 1;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    border-top: 5px solid #212529; /* Şık antrasit şerit */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.contact-info-block h3 {
+    font-size: 24px;
+    color: #212529;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.contact-info-desc {
+    font-size: 15px;
+    color: #6c757d;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.info-details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-item strong {
+    font-size: 14px;
+    color: #ff6b8b; /* Başlıklar pembe vurgulu */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.info-item p {
+    font-size: 15px;
+    color: #343a40;
+    line-height: 1.5;
+}
+
+/* Sağ Blok: Form Kısmı */
+.contact-form-block {
+    flex: 1.3; /* Form alanını biraz daha geniş tutuyoruz */
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    border-top: 5px solid #ff6b8b; /* Şık pembe şerit */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.contact-form-block h3 {
+    font-size: 24px;
+    color: #212529;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+/* Form Elemanları Yapısı */
+.custom-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #495057;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 14px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    background-color: #f8f9fa;
+    color: #212529;
+    transition: all 0.3s ease;
+}
+
+/* Input odaklanma (Focus) efekti */
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #ff6b8b;
+    background-color: #ffffff;
+    box-shadow: 0 0 8px rgba(255, 107, 139, 0.15);
+}
+
+/* Büyük Pembe Gönder Butonu */
+.form-submit-btn {
+    background-color: #ff6b8b;
+    color: #ffffff;
+    padding: 14px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+.form-submit-btn:hover {
+    background-color: #212529; /* Üzerine gelince asil koyu gri olur */
+}
+
+/* ==========================================================================
+   İLETİŞİM SAYFASI MOBİL UYUMLULUK (RESPONSIVE)
+   ========================================================================== */
+@media (max-width: 868px) {
+    .contact-main-container {
+        flex-direction: column; /* Mobilde sütunlar alt alta gelir */
+        gap: 30px;
+    }
+    
+    .contact-info-block,
+    .contact-form-block {
+        width: 100%;
+        padding: 30px 20px;
+    }
+}
+/* ==========================================================================
+   10. OYUN SAYFASI ÖZEL STİLLERİ (HAFIZA OYUNU & KARTLAR)
+   ========================================================================== */
+
+.game-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.game-info-panel {
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-top: 5px solid #ff6b8b; /* Pembe şerit */
+    border-radius: 8px;
+    padding: 30px;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.game-info-panel p {
+    font-size: 16px;
+    color: #495057;
+    margin-bottom: 20px;
+}
+
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    background-color: #f8f9fa;
+    padding: 15px 20px;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+/* Ödül ve Kaybetme Bildirim Kutuları (Inline Stiller Buraya Taşındı) */
+.reward-message-box {
+    display: none;
+    margin-top: 20px;
+    padding: 18px;
+    background-color: #2e7d32; /* Güvenli yeşil */
+    color: #ffffff;
+    font-weight: bold;
+    border-radius: 6px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.coupon-code {
+    background-color: #ffffff;
+    color: #2e7d32;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 18px;
+    margin-left: 5px;
+}
+
+.game-over-message-box {
+    display: none;
+    margin-top: 20px;
+    padding: 18px;
+    background-color: #c62828; /* Uyarı kırmızısı */
+    color: #ffffff;
+    font-weight: bold;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+/* HAFIZA KARTLARI GRID ALANI */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* Yan yana 4 kart, toplam 8 kartlık oyun */
+    gap: 20px;
+    max-width: 700px;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+/* Kartın Genel Yapısı */
+.memory-card {
+    height: 150px;
+    background-color: #212529; /* Arka yüz koyu antrasit */
+    border: 2px solid #ff6b8b;  /* Pembe kenarlık */
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: #ffffff;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.memory-card:hover {
+    transform: scale(1.03);
+}
+
+/* Kartın Açık/Eşleşmiş Durumu */
+.memory-card.flipped,
+.memory-card.matched {
+    background-color: #ffffff; /* Ön yüz beyaz */
+    color: #212529;
+    transform: rotateY(0deg);
+}
+
+/* Eşleşen kartların hafif pembe parlaması */
+.memory-card.matched {
+    border-color: #2e7d32;
+    background-color: #f1f8e9;
+}
+
+/* Mobil Ekranlar İçin Kart Ölçüleri */
+@media (max-width: 576px) {
+    .game-grid {
+        grid-template-columns: repeat(2, 1fr); /* Mobilde 2x4 düzeni */
+        gap: 15px;
+    }
+    .memory-card {
+        height: 120px;
+    }
+}
+/* ==========================================================================
+   11. SEPET SAYFASI ÖZEL STİLLERİ (FLEXBOX / GRID)
+   ========================================================================== */
+
+.cart-main-container {
+    max-width: 1300px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* Sol taraftaki ürün listesi alanı */
+.cart-items-wrapper {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+/* Sepet Boş Uyarısı Tasarımı */
+.empty-cart-message {
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 40px;
+    text-align: center;
+    font-size: 18px;
+    color: #6c757d;
+}
+
+/* Dinamik Eklenen Sepet Kartı */
+.cart-item-card {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 20px;
+    gap: 20px;
+}
+
+.cart-item-card img {
+    width: 200px;
+    height:90px;
+    object-fit: contain;
+    background-color: #fafafa;
+    border-radius: 4px;
+    padding: 3px;
+}
+
+.cart-item-details {
+    flex: 1;
+}
+
+.cart-item-details h4 {
+    font-size: 18px;
+    color: #212529;
+    margin-bottom: 5px;
+}
+
+.cart-item-details p {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ff6b8b;
+}
+
+/* Ürün Silme Butonu (Çerçeveli Gri) */
+.cart-item-remove-btn {
+    background: none;
+    border: 1px solid #ced4da;
+    color: #6c757d;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.cart-item-remove-btn:hover {
+    background-color: #dc3545;
+    color: #ffffff;
+    border-color: #dc3545;
+}
+
+/* Sağ taraftaki Sipariş Özeti Paneli */
+.cart-summary-sidebar {
+    flex: 1;
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-top: 5px solid #212529;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.cart-summary-sidebar h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #f1f3f5;
+    padding-bottom: 10px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 15px;
+    color: #495057;
+}
+
+.discount-row {
+    color: #2e7d32;
+    display: none; /* Varsayılan olarak gizli, kupon girilince açılır */
+    font-weight: 600;
+}
+
+.total-row {
+    border-top: 1px solid #f1f3f5;
+    padding-top: 15px;
+    margin-top: 15px;
+    font-size: 18px;
+    color: #212529;
+}
+
+/* Kupon Giriş Bölümü */
+.coupon-section {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0 10px 0;
+}
+
+.coupon-section input {
+    flex: 2;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.coupon-section button {
+    flex: 1;
+    background-color: #212529;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background-color 0.3s ease;
+}
+
+.coupon-section button:hover {
+    background-color: #ff6b8b;
+}
+
+.coupon-status-text {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* Büyük Satın Al Butonu */
+.checkout-submit-btn {
+    width: 100%;
+    background-color: #ff6b8b;
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 15px;
+}
+
+.checkout-submit-btn:hover {
+    background-color: #212529;
+}
+
+/* Responsive Düzen */
+@media (max-width: 868px) {
+    .cart-main-container {
+        flex-direction: column;
+    }
+    .cart-items-wrapper, .cart-summary-sidebar {
+        width: 100%;
+    }
+}
+/* ==========================================================================
+   12. ÜRÜN DETAY SAYFASI ÖZEL STİLLERİ (FLEXBOX / GRID)
+   ========================================================================== */
+
+.product-detail-container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 60px; /* Görsel ve bilgi kutusu arasındaki genişlik */
+    align-items: center;
+}
+
+/* Sol Taraf: Büyük Resim Kutusu */
+.detail-gallery {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.main-image-box {
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    /* Taşan kısımları temizlemek ve resmin çerçevenin dışına taşmasını önlemek için */
+    overflow: hidden; 
+    padding: 0; /* Resmi sıfıra sıfır oturtmak için iç boşluğu kaldırdık */
+    width: 100%;
+    max-width: 500px; /* Genişlik sınırı */
+    height: 500px;    /* Tam bir kare çerçeve oluşturduk */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+/* Çerçevenin içini tamamen dolduran ve büyüten asıl sihirli kod */
+.main-image-box img {
+    width: 90%;
+    height: 90%;
+    /* Resmi çerçevenin boyutuna göre kırparak boşluksuz doldurur */
+    object-fit: cover; 
+    /* Resmin tam merkezini odak noktası yapar */
+    object-position: center; 
+    transition: transform 0.5s ease;
+}
+
+/* Premium detay: Fareyle resmin üzerine gelindiğinde hafif ve şık bir yakınlaşma efekti */
+.main-image-box:hover img {
+    transform: scale(1.05);
+}
+
+/* Sağ Taraf: Bilgilendirme Alanı */
+.detail-content {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Pembe Mutfak Türü Rozeti */
+.category-badge {
+    align-self: flex-start;
+    background-color: rgba(255, 107, 139, 0.1);
+    color: #ff6b8b;
+    padding: 6px 15px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+}
+
+.detail-content h2 {
+    font-size: 32px;
+    color: #212529;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* Fiyat ve Stok Durumu Alanı */
+.price-area {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 20px;
+}
+
+.current-price {
+    font-size: 30px;
+    font-weight: 700;
+    color: #212529;
+}
+
+.stock-status {
+    font-size: 14px;
+    color: #2e7d32; /* Güven veren yeşil stok rengi */
+    font-weight: 600;
+}
+
+/* Açıklama Alanı */
+.product-info-text-zone {
+    margin-bottom: 30px;
+}
+
+.product-info-text-zone h3 {
+    font-size: 18px;
+    color: #212529;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.product-info-text-zone .description {
+    font-size: 15px;
+    color: #6c757d;
+    line-height: 1.7;
+}
+
+/* Satın Alma ve Adet Seçim Bölümü */
+.purchase-zone {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.quantity-selector input {
+    width: 60px;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 14px;
+    background-color: #ffffff;
+}
+
+/* Büyük Pembe Detay Sayfası Butonu */
+.add-to-cart-btn {
+    flex: 1;
+    background-color: #ff6b8b;
+    color: #ffffff;
+    border: none;
+    padding: 14px 30px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #212529;
+}
+
+/* Responsive Uyumluluk */
+@media (max-width: 768px) {
+    .product-detail-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .main-image-box {
+        height: 300px;
+    }
+    .detail-content h2 {
+        font-size: 26px;
+    }
+}

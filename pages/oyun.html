@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lezzet Testi | Gurme Lezzetler</title>
+    <link rel="stylesheet" href="../styles/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <a href="../index.html">GURME<span>.</span></a>
+        </div>
+        <nav class="navbar">
+            <ul>
+                <li><a href="../index.html">Ana Sayfa</a></li>
+                <li><a href="urunler.html">Ürünlerimiz</a></li>
+                <li><a href="sepet.html">Sepetim</a></li>
+                <li><a href="oyun.html" class="active">Lezzet Testi</a></li>
+                <li><a href="tarihce.html">Tarihçe</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-title-section">
+        <h1>Lezzet Avı Hafıza Oyunu</h1>
+        <p>Dünya mutfağı malzemelerini eşleştirin, sepette geçerli sürpriz ödülü kazanın!</p>
+    </section>
+
+    <main class="game-container">
+        <header class="game-info-panel">
+            <p>Dünya mutfağı malzemelerini <strong>en fazla 7 hamlede</strong> eşleştirin, sepette geçerli 50 TL indirim kuponu kazanın!</p>
+            
+            <div class="score-board">
+                <span>Hamle Sınırı: <strong><span id="move-counter">0</span> / 7</strong></span>
+          <span>Haftalık Oynama Hakkı: <strong id="game-right-counter">1</strong></span>
+                <button id="restart-btn" class="custom-nav-btn">Oyunu Başlat</button>
+            </div>
+            
+            <div id="reward-box" class="reward-message-box">
+                🎉 Tebrikler! 7 Hamle sınırında oyunu bitirdiniz ve 50 TL İndirim Kuponu Kazandınız!<br>
+                Kupon Kodunuz: <span class="coupon-code">GURME50</span> (Sepette kullanabilirsiniz!)
+            </div>
+
+            <div id="game-over-box" class="game-over-message-box">
+                ❌ Maalesef 7 hamle sınırını aştınız. Sıkı çalışın, haftaya tekrar deneyebilirsiniz!
+            </div>
+        </header>
+
+        <div class="game-grid" id="game-board"></div>
+    </main>
+
+    <div class="page-navigation-container">
+        <a href="sepet.html" class="custom-nav-btn">&larr; Geri</a>
+        <a href="tarihce.html" class="custom-nav-btn">İleri &rarr;</a>
+    </div>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 GURME E-Ticaret. </p>
+    </footer>
+
+    <script src="../scripts/myscript.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sepetim | Gurme Lezzetler</title>
+    <link rel="stylesheet" href="../styles/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <a href="../index.html">GURME<span>.</span></a>
+        </div>
+        <nav class="navbar">
+            <ul>
+                <li><a href="../index.html">Ana Sayfa</a></li>
+                <li><a href="urunler.html">Ürünlerimiz</a></li>
+                <li><a href="sepet.html" class="active">Sepetim</a></li>
+                <li><a href="oyun.html">Lezzet Testi</a></li>
+                <li><a href="tarihce.html">Tarihçe</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-title-section">
+        <h1>Alışveriş Sepetim</h1>
+        <p>Seçtiğiniz premium gurme lezzetler ve sepet özeti</p>
+    </section>
+
+    <main class="cart-main-container">
+        
+        <div class="cart-items-wrapper" id="cart-items-container">
+            </div>
+
+        <div class="cart-summary-sidebar">
+            <h3>Sipariş Özeti</h3>
+            
+            <div class="summary-row">
+                <span>Ara Toplam:</span>
+                <span id="subtotal-price">0,00 TL</span>
+            </div>
+
+            <div class="coupon-section">
+                <input type="text" id="coupon-input" placeholder="Kupon Kodu Girin (Örn: GURME50)">
+                <button id="apply-coupon-btn">Uygula</button>
+            </div>
+            <p id="coupon-message" class="coupon-status-text"></p>
+
+            <div class="summary-row discount-row" id="discount-display">
+                <span>Kupon İndirimi:</span>
+                <span id="discount-amount">-0,00 TL</span>
+            </div>
+
+            <div class="summary-row total-row">
+                <strong>Genel Toplam:</strong>
+                <strong id="total-price">0,00 TL</strong>
+            </div>
+
+            <button id="checkout-btn" class="checkout-submit-btn">Alışverişi Tamamla (Satın Al)</button>
+        </div>
+
+    </main>
+
+    <div class="page-navigation-container">
+        <a href="urunler.html" class="custom-nav-btn">&larr; Geri</a>
+        <a href="oyun.html" class="custom-nav-btn">İleri &rarr;</a>
+    </div>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 GURME E-Ticaret. </p>
+    </footer>
+
+    <script src="../scripts/myscript.js"></script>
+</body>
+</html>
